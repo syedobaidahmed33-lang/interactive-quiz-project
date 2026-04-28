@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive React Quiz App</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- React loaded by CDN as required by the assignment -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Interactive Quiz Challenge</h1>
+    <p>Single-page React app with dynamic navigation, state, animations, and scroll behavior.</p>
+
+    <nav>
+      <button onclick="showSection('home')">Home</button>
+      <button onclick="showSection('instructions')">Instructions</button>
+      <button onclick="showSection('quiz')">Quiz</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: shown/hidden with display block/none -->
+    <section id="home" class="page-section active-section">
+      <div class="card fade-in">
+        <h2>Welcome</h2>
+        <p>
+          This project is a single-page interactive web app. Use the navigation buttons above
+          to switch between sections without loading another HTML page.
+        </p>
+        <button class="primary-btn" onclick="showSection('instructions')">View Instructions</button>
+      </div>
+    </section>
+
+    <!-- Section 2: shown/hidden with display block/none -->
+    <section id="instructions" class="page-section">
+      <div class="card fade-in">
+        <h2>How It Works</h2>
+        <p>
+          Answer quiz questions and try to reach 5 points. React state updates the score,
+          and conditional rendering shows the winning screen when the target score is reached.
+        </p>
+
+        <!-- data- attribute used and read by JavaScript -->
+        <button
+          class="primary-btn info-btn"
+          data-message="This message came from a data-info attribute read with element.dataset.message."
+          onclick="showDataMessage(this)"
+        >
+          Show data-attribute message
+        </button>
+
+        <p id="dataOutput" class="data-output"></p>
+        <button class="secondary-btn" onclick="showSection('quiz')">Start Quiz</button>
+      </div>
+    </section>
+
+    <!-- Section 3: shown/hidden with display block/none -->
+    <section id="quiz" class="page-section">
+      <div id="react-root"></div>
+    </section>
+
+    <section class="extra-content">
+      <h2>Scroll Area</h2>
+      <p>
+        This extra content makes the page long enough to test the back-to-top button.
+        Scroll down and the button will appear.
+      </p>
+      <p>
+        The button is controlled by window.scrollY, which checks how far the user has moved
+        down the page.
+      </p>
+    </section>
+  </main>
+
+  <button id="backToTop" onclick="scrollToTop()">↑ Top</button>
+
+  <script src="script.js"></script>
+  <script type="text/babel" src="app.js"></script>
+</body>
+</html>
